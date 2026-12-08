@@ -1,0 +1,71 @@
+[build-system]
+requires = ["setuptools>=64", "wheel", "Cython>=3.0", "numpy>=2.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "idtxl"
+version = "2.0.0"
+description = "Information Dynamics Toolkit xl: efficient analysis of multivariate information dynamics in networks"
+readme = "README.md"
+license = { text = "GPL-3.0-only" }
+requires-python = ">=3.10"
+authors = [
+    { name = "Patricia Wollstadt", email = "p.wollstadt@gmail.com" },
+    { name = "Joseph T. Lizier" },
+    { name = "Raul Vicente" },
+    { name = "Conor Finn" },
+    { name = "Mario Martinez-Zarzuela" },
+    { name = "Pedro Mediano" },
+    { name = "Leonardo Novelli" },
+    { name = "Michael Wibral" },
+    { name = "Michael Lindner" },
+]
+keywords = [
+    "information theory",
+    "transfer entropy",
+    "Granger causality",
+    "mutual information",
+    "active information storage",
+    "partial information decomposition",
+]
+classifiers = [
+    "Programming Language :: Python",
+    "Programming Language :: Python :: 3",
+    "Development Status :: 5 - Production/Stable",
+    "Operating System :: POSIX :: Linux",
+    "Intended Audience :: Science/Research",
+    "Environment :: Console",
+    "Topic :: Scientific/Engineering :: Bio-Informatics",
+    "Topic :: Scientific/Engineering :: Physics",
+    "Topic :: Scientific/Engineering :: Information Analysis",
+    "Topic :: Scientific/Engineering :: Medical Science Apps.",
+]
+dependencies = [
+    "numpy>2.0",
+    "scipy>=1.10",
+    "matplotlib>=3.7",
+    "h5py>=3.8",
+    "statsmodels>=0.14",
+    "networkx>=3.0",
+    "mpmath>=1.3",
+    "pandas>=2.0",
+    "joblib>=1.3",
+    "setuptools>=64,<81",
+    "pytest",
+]
+
+[project.optional-dependencies]
+gui = ["PyQt6"]
+jidt = ["jpype1"]
+opencl = ["pyopencl", "mako"]
+mpi = ["mpi4py"]
+numba = ["numba"]
+sklearn = ["scikit-learn"]
+
+[project.urls]
+Homepage = "https://github.com/DrMichaelLindner/IDTxl"
+Repository = "https://github.com/DrMichaelLindner/IDTxl"
+
+[tool.setuptools]
+packages = ["idtxl", "idtxl.knn"]
+include-package-data = true

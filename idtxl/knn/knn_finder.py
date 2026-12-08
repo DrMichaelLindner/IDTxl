@@ -2,19 +2,19 @@ import numpy as np
 
 
 class KnnFinder:
-    def __init__(self, num_threads="USE_ALL", metric="chebyshev"):
+
+    def __init__(self, data, num_threads='USE_ALL', metric='chebyshev'):
         """Initialise the KnnFinder with settings.
 
         Args:
-            num_threads : int
-                The number of threads to use. If -1 or "USE_ALL", use all
-                available threads.
-            metric : str
-                The metric to use for finding neighbors.
-        """
-        if num_threads == "USE_ALL":
+            data (np.ndarray): The data to find neighbors in. Shape is (n_points, n_dimensions).
+            num_threads (int): The number of threads to use. If -1 or "USE_ALL", use all available threads.
+            metric (str): The metric to use for finding neighbors."""
+
+        if num_threads == 'USE_ALL':
             num_threads = -1
 
+        self._data = data
         self._num_threads = num_threads
         self._metric = metric
 
@@ -55,7 +55,19 @@ class KnnFinder:
         """
         raise NotImplementedError
 
-    def find_dist_to_kth_neighbor(self, x: np.ndarray, k: int) -> np.ndarray:
+    def find_all_dist_to_kth_neighbor(self, k: int) -> np.ndarray: 
+        """Find the distance to the kth nearest neighbor for each point in the data.
+        Does not include the point itself.
+
+        Args:
+            k (int): The kth nearest neighbor to find.
+            
+        Returns:
+            np.ndarray: The distance to the kth neighbor for each point in the data.
+        """
+        return self.find_kth_neighbor(k + 1)
+        
+    def find_all_neighbors(self, k: int, return_index=False) -> np.ndarray:
         """Find the distance to the kth nearest neighbor for each point in x.
 
         May include x itself if it is in the data.
@@ -69,25 +81,59 @@ class KnnFinder:
             k : int
                 The kth nearest neighbor to find.
         """
-        return self.find_neighbors(x, k)[0][:, k - 1]
+        if return_index:
+            return self.find_neighbors(self._data, k + 1)[1]
+        else:
+            return self.find_neighbors(self._data, k + 1)[0]
 
-    def count_neighbors_within(self, x: np.ndarray, r: float) -> np.ndarray:
-        """Count the number of neighbors strictly within (<) a given radius for each point in x.
+    def find_kth_neighbor(self, k: int) -> np.ndarray:
+        """Find the distance to the kth nearest neighbor for each point in x.
 
         May include x itself if it is in the data.
 
-        The default implementation uses find_neighbors and counts the number of
-        neighbors in each list.
+        Default implementation uses find_neighbors and returns the distance to
+        the kth neighbor.
 
         Args:
             x : np.ndarray
-                The points to count neighbors for.
-            r : float
-                The radius to count neighbors within.
-
-        Returns:
-            np.ndarray
-                The number of neighbors within the given radius for each point
-                in x.
+                The points to find the kth nearest neighbor for.
+            k : int
+                The kth nearest neighbor to find.
         """
-        return np.array([len(neighbors) for neighbors in self.find_neighbors(x, r)])
+
+        
+        """
+        if theiler_t > 0:
+            neighbors = self.find_neighbors(self._data, k + 2*theiler_t)[0][:, k ]
+            neighbors = self.theiler_correction(neighbors, theiler_t)
+
+        else:
+        """
+        return self.find_neighbors(self._data, k + 1)[0][:, k - 1]
+
+    def count_all_neighbors(self, r: float) -> np.ndarray:
+        """Count the number of neighbors strictly within (<=) a given radius for each point in the data.
+        Does not include the point itself.
+
+        Args:
+            r (float): The radius to count neighbors within.
+            
+        Returns:
+            np.ndarray: The number of neighbors within the given radius for each point in the data.
+        """
+
+        return self.count_neighbors(self._data, r) - 1
+    
+    def count_all_neighbors_within(self, r: float) -> np.ndarray:
+        """Count the number of neighbors strictly within (<) a given radius for each point in the data.
+        Does not include the point itself.
+
+        Args:
+            r (float): The radius to count neighbors within.
+            theiler (int): no. next temporal neighbours ignored in range searches 
+            
+        Returns:
+            np.ndarray: The number of neighbors within the given radius for each point in the data.
+        """
+        return self.count_neighbors_within(self._data, r) - 1
+

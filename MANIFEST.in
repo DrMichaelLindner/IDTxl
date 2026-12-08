@@ -1,4 +1,7 @@
 include idtxl/infodynamics.jar
+include idtxl/hde_fast_embedding.pyx
 include idtxl/gpuKnnKernelNoIdx.cl
+include idtxl/gpuGaussianKernel.cl
+include idtxl/gpuDiscreteKernel.cl
 recursive-include test/data *
 recursive-include docs *

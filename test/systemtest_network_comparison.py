@@ -11,14 +11,14 @@ import pickle
 import numpy as np
 from idtxl.network_comparison import NetworkComparison
 from idtxl.data import Data
-from generate_test_data import generate_continuous_data, generate_discrete_data
+from generate_test_data import generate_continuous_idtxl_data, generate_discrete_idtxl_data
 
 
 def test_network_comparison():
     """Run within/between, dependent/independent test on bivariate MI."""
     # Generate continuous data.
-    data_cont = generate_continuous_data(n_replications=10)
-    data_disc = generate_discrete_data(n_replications=10)
+    data_cont = generate_continuous_idtxl_data(n_replications=10)
+    data_disc = generate_discrete_idtxl_data(n_replications=10)
     data_dummy_cont = _generate_dummy_data(data_cont)
     data_dummy_disc = _generate_dummy_data(data_disc)
 
@@ -117,7 +117,7 @@ def _verify_test(c_within, c_between, res):
 
     for comp, comp_type in zip([c_between, c_within], ["between", "within"]):
         adj_mat_union = comp.get_adjacency_matrix("union")
-        adj_mat_pval = comp.get_adjacency_matrix("pvlaue")
+        adj_mat_pval = comp.get_adjacency_matrix("pvalue")
         adj_mat_diff = comp.get_adjacency_matrix("diff_abs")
         print(adj_mat_union.weight_matrix)
         assert (

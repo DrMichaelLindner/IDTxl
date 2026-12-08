@@ -1,10 +1,10 @@
 [![DOI](http://joss.theoj.org/papers/10.21105/joss.01081/status.svg)](https://doi.org/10.21105/joss.01081)
 
-# IDTxl
+# IDTxl2.0
 
-The **I**nformation **D**ynamics **T**oolkit **xl** (IDTxl) is a comprehensive software
+The **I**nformation **D**ynamics **T**oolkit **xl**  **2.0**  (IDTxl2.0) is a comprehensive software
 package for efficient inference of networks and their node dynamics from
-multivariate time series data using information theory. IDTxl provides
+multivariate time series data using information theory. IDTxl2.0 provides
 functionality to estimate the following measures:
 
 1) For network inference:
@@ -16,16 +16,20 @@ functionality to estimate the following measures:
     - active information storage (AIS)
     - partial information decomposition (PID)
 
-IDTxl implements estimators for discrete and continuous data with parallel
-computing engines for both GPU and CPU platforms. Written for Python3.4.3+.
+IDTxl2.0 implements estimators for discrete and continuous data with parallel
+computing engines for both GPU and CPU platforms. Written for Python3.10+.
 
-To **get started** have a look at the [wiki](https://github.com/pwollstadt/IDTxl/wiki) and the [documentation](http://pwollstadt.github.io/IDTxl/). For further discussions, join [IDTxl's google group](https://groups.google.com/forum/#!forum/idtxl).
+To **get started** have a look at the [wiki](https://github.com/DrMichaelLindner/IDTxl2.0/wiki) and the [documentation](https://github.com/DrMichaelLindner/IDTxl2.0/IDTxl/). For further discussions, join [IDTxl's google group](https://groups.google.com/forum/#!forum/idtxl).
 
 ## How to cite
 P. Wollstadt, J. T. Lizier, R. Vicente, C. Finn, M. Martinez-Zarzuela, P. Mediano, L. Novelli, M. Wibral (2018). _IDTxl: The Information Dynamics Toolkit xl: a Python package for the efficient analysis of multivariate information dynamics in networks._ Journal of Open Source Software, 4(34), 1081. [https://doi.org/10.21105/joss.01081](https://doi.org/10.21105/joss.01081).
 
+## How to cite
+Lindner, Wollstadt, Lizier, Vicente, Finn, Martinez Zarzeula, Lindner, Martinez Mediano, Novelli, Wibral, 2017. "IDTxl 2.0 - The Information Dynamics Toolkit xl 2.0: a Python package for the efficient analysis of multivariate information dynamics in networks", GitHub Repository: https://github.com/DrMichaelLindner/IDTxl2.0.
+
 ## Contributors
 
+- Michael Lindner, Campus Institute for Dynamics of Biological Networks, Georg August University, Göttingen, Germany
 - [Patricia Wollstadt](http://patriciawollstadt.de/), Brain Imaging Center, MEG Unit, Goethe-University, Frankfurt, Germany; Honda Research Institute Europe GmbH, Offenbach am Main, Germany
 - [Michael Wibral](http://www.uni-goettingen.de/de/datengetriebene+analyse+biologischer+netzwerke+%28wibral%29/603144.html), Campus Institute for Dynamics of Biological Networks, Georg August University, Göttingen, Germany
 - [David Alexander Ehrlich](https://www.ds.mpg.de/person/106938), Campus Institute for Dynamics of Biological Networks, Georg August University, Göttingen, Germany; Max Planck Institute for Dynamics and Self-Organization, Goettingen, Germany
@@ -36,12 +40,9 @@ P. Wollstadt, J. T. Lizier, R. Vicente, C. Finn, M. Martinez-Zarzuela, P. Median
 - Mario Martinez-Zarzuela, Department of Signal Theory and Communications and Telematics Engineering, University of Valladolid, Valladolid, Spain
 - Leonardo Novelli, Centre for Complex Systems, The University of Sydney, Sydney, Australia
 - [Pedro Mediano](https://www.doc.ic.ac.uk/~pam213/), Computational Neurodynamics Group, Imperial College London, London, United Kingdom
-- Dr. Michael Lindner, Campus Institute for Dynamics of Biological Networks, Georg August University, Göttingen, Germany
-- Dr. Aaron J. Gutknecht, Campus Institute for Dynamics of Biological Networks, Georg August University, Göttingen, Germany
-- [Prof. Viola Priesemann](https://www.uni-goettingen.de/de/priesemann%2C+viola%2C+dr.+-+theorie+neuronaler+systeme+(mpi-ds)/622913.html), Theory of Neural Systems, Faculty of Physics, Georg August University and Max Planck Institute for Dynamics and Self-Organization, Göttingen
-- Dr. Lucas Rudelt, Max Planck Institute for Dynamics and Self-Organization, Göttingen
+- Aaron J. Gutknecht, Campus Institute for Dynamics of Biological Networks, Georg August University, Göttingen, Germany
 
-**How to contribute?** We are happy about any feedback on IDTxl. If you would like to contribute, please open an issue or send a pull request with your feature or improvement. Also have a look at the [developer's section](https://github.com/pwollstadt/IDTxl/wiki#developers-section) in the Wiki for details.
+**How to contribute?** We are happy about any feedback on IDTxl 2.0. If you would like to contribute, please open an issue or send a pull request with your feature or improvement. Also have a look at the [developer's section](https://github.com/DrMichaelLindner/IDTxl2.0/wiki#developers-section) in the Wiki for details.
 
 
 ## Acknowledgements
@@ -51,7 +52,6 @@ This project has been supported by funding through:
 - Universities Australia - Deutscher Akademischer Austauschdienst (German Academic Exchange Service) UA-DAAD Australia-Germany Joint Research Co-operation grant "Measuring neural information synthesis and its impairment", Wibral, Lizier, Priesemann, Wollstadt, Finn, 2016-17
 - Australian Research Council Discovery Early Career Researcher Award (DECRA) "Relating function of complex networks to structure using information theory", Lizier, 2016-19
 - Deutsche Forschungsgemeinschaft (DFG) Grant CRC 1193 C04, Wibral
-- Funding from the Ministry for Science and Education of Lower Saxony and the Volkswagen Foundation through the "Niedersächsisches Vorab" under the program "Big Data in den Lebenswissenschaften"-project "Deep learning techniques for association studies of transcriptome and systems dynamics in tissue morphogenesis".
 
 ## Key References
 + Multivariate transfer entropy: Lizier & Rubinov, 2012, Preprint, Technical Report 25/2012,
